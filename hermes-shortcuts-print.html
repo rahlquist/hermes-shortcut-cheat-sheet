@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hermes Desktop — Shortcut Cheat Sheet (Print)</title>
+<style>
+  :root {
+    --ink: #1a1d23;
+    --muted: #5b636e;
+    --line: #d4d8de;
+    --line-soft: #e8ebef;
+    --accent: #9a6b00;
+    --ro: #1f6feb;
+    --chip: #f3f4f6;
+    --chip-b: #c4c9d1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #fff;
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.5px;
+    line-height: 1.35;
+    padding: 6mm 7mm;
+  }
+  header { border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; margin-bottom: 8px; }
+  h1 { margin: 0; font-size: 15px; letter-spacing: -0.01em; }
+  h1 .dot { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 9px; margin-top: 1px; }
+  .legend { margin-top: 4px; font-size: 8.5px; color: var(--muted); }
+  .legend kbd { margin: 0 1px; }
+
+  .sheet { column-count: 3; column-gap: 13px; }
+  .card { break-inside: avoid; margin-bottom: 9px; border: 1px solid var(--line); border-radius: 5px; padding: 5px 7px 6px; background: #fff; }
+  .card h2 {
+    margin: 0 0 3px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--accent); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .card h2 .tag { font-size: 7px; letter-spacing: 0.04em; padding: 0 4px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-transform: none; }
+  .card h2 .tag.ro { color: var(--ro); border-color: var(--ro); }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; padding: 1.5px 0; border-bottom: 1px dotted var(--line-soft); }
+  .row:last-child { border-bottom: none; }
+  .desc { font-size: 9px; flex: 1; min-width: 0; }
+  .desc .n { display: block; font-size: 7.5px; color: var(--muted); margin-top: 0.5px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+  .pair { white-space: nowrap; }
+  .sep { color: var(--muted); font-size: 8.5px; }
+  kbd {
+    display: inline-block; min-width: 12px; text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 8.5px; font-weight: 600;
+    color: var(--ink); background: var(--chip); border: 1px solid var(--chip-b);
+    border-bottom-width: 1.5px; border-radius: 3px; padding: 0.5px 3.5px; line-height: 1.4;
+  }
+  .unbound { color: var(--muted); font-style: italic; font-size: 8.5px; }
+
+  footer { margin-top: 8px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 7.5px; color: var(--muted); }
+
+  @media print {
+    @page { size: Letter; margin: 6mm 7mm; }
+    body { padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { border-color: var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="dot">●</span> Hermes Desktop — Shortcut Cheat Sheet</h1>
+  <div class="sub">Complete rebindable + fixed keys · compiled from the desktop source registry</div>
+  <div class="legend">
+    <kbd>⌘</kbd> Cmd = macOS · <kbd>Ctrl</kbd> = Windows/Linux · <kbd>⌃</kbd> = literal Control (⌘ is Cmd on Mac). Chords shown as <b>Mac / Win-Linux</b>.
+  </div>
+</header>
+
+<main class="sheet" id="sheet"></main>
+
+<footer>
+  Source: apps/desktop/src/lib/keybinds/actions.ts · store/keybinds.ts · lib/keybinds/combo.ts · i18n/en.ts · electron/quick-entry.ts · hud-snap-shortcut.ts. ⌘G toggles Git review normally, steps find matches while find bar (⌘F) is open. Rebindable defaults reflect a clean install; your saved overrides win.
+</footer>
+
+<script>
+// ── Source-derived data (same registry as the full sheet) ───────────────────
+const SECTIONS = [
+  { title: "Composer", tag: "rebindable", rows: [
+    { label: "Focus composer", combos: ["/", "enter"] },
+    { label: "Open model picker", combos: ["mod+shift+m"] },
+    { label: "Start / stop voice", mac: ["ctrl+b"], win: [], note: "Mac only (⌃B); unbound Win/Linux" },
+  ]},
+  { title: "Profiles", tag: "rebindable", rows: [
+    { label: "Default profile", combos: ["mod+d"] },
+    { label: "Profile 1–9", combos: ["mod+1"], note: "⌘1…⌘9 / Ctrl+1…9" },
+    { label: "Profile 10–18", combos: ["mod+alt+1"], note: "⌘⌥1…⌘⌥9 / Ctrl+Alt+1…9" },
+    { label: "Next / Prev profile", combos: ["mod+shift+bracketright"], note: "⌘⇧] next · ⌘⇧[ prev" },
+    { label: "All-profiles view", combos: ["mod+shift+0"] },
+    { label: "Create profile", combos: [], unbound: true },
+  ]},
+  { title: "Sessions", tag: "rebindable", rows: [
+    { label: "New session", combos: ["mod+n"] },
+    { label: "New session tab", combos: ["mod+t"] },
+    { label: "New window", combos: ["mod+shift+n"] },
+    { label: "Next / Prev session", combos: ["ctrl+tab", "ctrl+pagedown"], note: "⌃Tab / ⌃⇧Tab (+ ⌃PgDn/⌃PgUp)" },
+    { label: "Recent session 1–9", combos: ["ctrl+1"], note: "⌃1…⌃9 / Ctrl+1…9" },
+    { label: "Search sessions", combos: ["mod+shift+f"] },
+    { label: "Pin / unpin", combos: [], unbound: true },
+    { label: "Archive session", combos: [], unbound: true },
+    { label: "New worktree (git)", combos: ["mod+shift+b"] },
+    { label: "Open folder as project", combos: ["mod+o"] },
+  ]},
+  { title: "Navigation", tag: "rebindable", rows: [
+    { label: "Command palette", combos: ["mod+k", "mod+p"] },
+    { label: "Command center", combos: ["mod+."] },
+    { label: "Settings", combos: ["mod+,"] },
+    { label: "Profiles / Skills / Messaging", combos: [], unbound: true },
+    { label: "Artifacts / Cron / Agents", combos: [], unbound: true },
+  ]},
+  { title: "View — Sidebars · Panes · Find", tag: "rebindable", rows: [
+    { label: "Toggle sessions sidebar", combos: ["mod+b"] },
+    { label: "Toggle file browser", combos: ["mod+j"] },
+    { label: "Toggle status bar", combos: ["mod+shift+s"] },
+    { label: "Toggle review pane (git)", combos: ["mod+g"], note: "Doubles as find-next while find open" },
+    { label: "Show file browser", combos: [], unbound: true },
+    { label: "Open browser", combos: ["mod+shift+l"] },
+    { label: "Swap sidebar sides", combos: ["mod+\\"] },
+    { label: "Close tab", combos: ["mod+w"] },
+    { label: "Reopen closed tab", combos: ["mod+shift+t"] },
+    { label: "Find in page", combos: ["mod+f"] },
+    { label: "Find next / prev", combos: [], note: "⌘G / ⌘⇧G while find bar open" },
+    { label: "Toggle light / dark", combos: ["shift+x"] },
+    { label: "Shortcuts panel", combos: ["mod+/"] },
+  ]},
+  { title: "View — Terminal · HUD", tag: "rebindable", rows: [
+    { label: "Toggle terminal", combos: ["ctrl+`"], note: "⌃` / Ctrl+`" },
+    { label: "New terminal", combos: ["ctrl+shift+`"] },
+    { label: "Next / Prev terminal", combos: ["ctrl+shift+down"], note: "⌃⇧↓ / ⌃⇧↑" },
+    { label: "Close terminal", combos: ["ctrl+shift+w"] },
+    { label: "Toggle HUD mode", combos: ["mod+shift+h"] },
+  ]},
+  { title: "Composer — Fixed", tag: "fixed", rows: [
+    { label: "Send message", combos: ["enter"] },
+    { label: "Insert newline", combos: ["shift+enter"] },
+    { label: "Steer running turn", combos: ["enter"], note: "Enter while streaming" },
+    { label: "Queue message", combos: ["mod+enter"] },
+    { label: "Send queued turn", combos: ["mod+shift+k"] },
+    { label: "Mention @ files/URLs", combos: ["@"] },
+    { label: "Slash commands", combos: ["/"] },
+    { label: "Quick help", combos: ["?"] },
+    { label: "Composer history", combos: ["up", "down"] },
+    { label: "Cancel run / close popover", combos: ["escape"] },
+  ]},
+  { title: "Terminal · HUD — Fixed", tag: "fixed", rows: [
+    { label: "Send selection to composer", combos: ["mod+l"] },
+    { label: "Copy selection", mac: ["mod+c"], win: ["mod+shift+c"] },
+    { label: "Paste", mac: ["mod+v"], win: ["mod+shift+v"] },
+    { label: "Move HUD to pointer", combos: ["mod+shift+g"], note: "Global, HUD open" },
+    { label: "Quick Entry (global)", combos: ["mod+shift+space"], note: "Enable in Settings→Advanced" },
+  ]},
+];
+
+// ── Renderer (compact, light) ───────────────────────────────────────────────
+const TOKEN = { enter:"↵", escape:"Esc", backspace:"⌫", tab:"⇥", pageup:"PgUp", pagedown:"PgDn", space:"Space", up:"↑", down:"↓", left:"←", right:"→" };
+function fmtMod(m){ if(m==="mod")return{mac:"⌘",win:"Ctrl"}; if(m==="ctrl")return{mac:"⌃",win:"Ctrl"}; if(m==="alt")return{mac:"⌥",win:"Alt"}; if(m==="shift")return{mac:"⇧",win:"Shift"}; return{mac:m,win:m}; }
+function baseLabel(b){ if(TOKEN[b])return TOKEN[b]; if(b==="bracketright")return "]"; if(b==="bracketleft")return "["; if(/^f\d{1,2}$/.test(b))return b.toUpperCase(); return b.length===1?b.toUpperCase():b; }
+function renderCombo(combo){ const p=combo.split("+"); const base=p.pop()||""; const mods=p.map(fmtMod); return { mac: mods.map(m=>m.mac).join("")+baseLabel(base), win: mods.map(m=>m.win).join("+")+(mods.length?"+":"")+baseLabel(base) }; }
+function kbdGroup(str){
+  const re = /[⌘⌃⌥⇧↵↑↓←→]|Ctrl|Shift|Alt|Esc|PgUp|PgDn|Space|[A-Za-z0-9]|[^⌘⌃⌥⇧↵↑↓←→A-Za-z0-9]/g;
+  const chips = str.match(re) || [str];
+  return chips.map(c => `<kbd>${c}</kbd>`).join("");
+}
+// combine mac/win forms for print density: "mac / win" (omitted when identical)
+function pairHTML(macStr, winStr){ return macStr === winStr ? kbdGroup(macStr) : kbdGroup(macStr)+' <span class="sep">/</span> '+kbdGroup(winStr); }
+function keysHTML(row){
+  if (row.unbound || (!row.combos && !row.mac && !row.win) ||
+      ((row.combos||[]).length===0 && (row.mac||[]).length===0 && (row.win||[]).length===0)) {
+    return '<span class="unbound">— unbound —</span>';
+  }
+  const pairs = [];
+  if (row.mac && row.win) {
+    const n = Math.max(row.mac.length, row.win.length);
+    for (let i=0;i<n;i++){ const m = row.mac[i] ? renderCombo(row.mac[i]).mac : ""; const w = row.win[i] ? renderCombo(row.win[i]).win : ""; if(m||w) pairs.push([m,w]); }
+  } else {
+    (row.combos||[]).forEach(c => { const r = renderCombo(c); pairs.push([r.mac, r.win]); });
+  }
+  return '<span class="keys">' + pairs.map(p => `<span class="pair">${pairHTML(p[0],p[1])}</span>`).join('<span class="sep"> · </span>') + '</span>';
+}
+function rowHTML(row){
+  const note = row.note ? `<span class="n">${row.note}</span>` : "";
+  return `<div class="row"><span class="desc">${row.label}${note}</span>${keysHTML(row)}</div>`;
+}
+const sheet = document.getElementById("sheet");
+sheet.innerHTML = SECTIONS.map(s => {
+  const tagCls = s.tag === "fixed" ? "ro" : "";
+  return `<section class="card"><h2>${s.title}<span class="tag ${tagCls}">${s.tag}</span></h2>` + s.rows.map(rowHTML).join("") + `</section>`;
+}).join("");
+</script>
+</body>
+</html>

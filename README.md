@@ -1,0 +1,60 @@
+# Rahl's Hermes Desktop Shortcut Key Cheat Sheet
+
+A complete, accurate keyboard-shortcut cheat sheet for the **Hermes Desktop**
+app — every rebindable hotkey **and** every fixed key, not just the headline
+ones the docs list.
+
+Generated directly from the desktop app's **keybind registry** (the source of
+truth), then exported as interactive HTML, a print-optimized HTML, and PNG
+images of both.
+
+## What's in this repo
+
+| File | What it is |
+|---|---|
+| `hermes-shortcuts.html` | Full dark-themed sheet, per-OS columns (Mac / Windows-Linux). Open in any browser. |
+| `hermes-shortcuts-print.html` | Light, single-page, 3-column print layout. Print to PDF or hang on a wall. |
+| `hermes-shortcuts.png` | PNG of the full sheet (2560×5414 @2x). |
+| `hermes-shortcuts-print.png` | PNG of the print sheet (2560×2000 @2x). |
+| `PROMPT.md` | The exact prompt to regenerate (or let others generate) these from source. Share it freely. |
+
+## Why source, not docs
+
+The published docs (`hermes-agent.nousresearch.com/docs/user-guide/desktop`)
+document only ~12 shortcuts. The real list lives in the desktop source:
+
+- `apps/desktop/src/lib/keybinds/actions.ts` — rebindable `KEYBIND_ACTIONS` +
+  fixed `KEYBIND_READONLY`, plus generated profile/session slot actions.
+- `apps/desktop/src/lib/keybinds/combo.ts` — the `mod`/`ctrl`/`alt`/`shift`
+  token rules and macOS-vs-other platform display.
+- `apps/desktop/src/i18n/en.ts` — human-readable action labels.
+- `apps/desktop/src/electron/quick-entry.ts` and `hud-snap-shortcut.ts` — the
+  two global OS hotkeys (Quick Entry, HUD-to-pointer).
+
+## Key facts captured
+
+- **`mod`** = ⌘ Cmd (macOS) / Ctrl (Windows-Linux).
+- **`ctrl`** = literal Control — distinct from ⌘ even on Mac (⌘Tab is
+  OS-reserved, so terminal/session-cycle use `ctrl`).
+- **⌘/Ctrl+G** is dual-purpose: toggles the Git review pane normally, but steps
+  find matches while the find bar (⌘/Ctrl+F) is open; `Esc` restores it.
+- **Voice** (⌃B) is Mac-only by default; unbound on Windows-Linux.
+- Profile slots ⌘1…⌘9 then ⌘⌥1…⌘⌥9 (18); session slots ⌃1…⌃9. Positional.
+- Many `nav.*` actions ship **unbound** (assignable in the panel at ⌘/Ctrl+/).
+
+## Regenerate / generate your own
+
+See [`PROMPT.md`](PROMPT.md). Paste it into any Hermes (or coding agent) session
+with the Hermes desktop source available, and it rebuilds the HTML + PNGs from
+the current registry — so the sheet stays correct across app versions.
+
+## Verification
+
+Both HTMLs were executed headlessly (render logic run under Node with a stubbed
+DOM): 0 JS errors, expected row/card counts, and no broken-word key chips
+("Ctrl"/"Shift" always render whole, never "Ctr"/"Shif"). PNGs were captured
+with headless Chromium at 2× scale.
+
+## License
+
+MIT — do what you like; attribution appreciated.
