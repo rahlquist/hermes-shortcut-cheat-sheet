@@ -7,6 +7,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const DIR = path.join(__dirname, '..');
 const emblemB64 = fs.readFileSync(path.join(DIR, 'badge-emblem.png')).toString('base64');
@@ -183,7 +184,7 @@ function pageBuild() {
     const vp = await ctx.newPage();
     const vres = await vp.goto('file://' + svgFile);
     await vp.waitForTimeout(500);
-    const png = path.join(DIR, '_svgcheck-' + version + '.png');
+    const png = path.join(os.tmpdir(), 'hermes-svgcheck-' + version + '.png');
     await vp.screenshot({ path: png, clip: { x: 0, y: 0, width: 3200, height: 1600 } });
     const errs = [];
     console.log(version + ': svg ' + (svg.length / 1024).toFixed(0) + ' KB, elements=' + (body.match(/<(text|rect|image|line)\b/g) || []).length);

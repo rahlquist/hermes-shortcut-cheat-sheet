@@ -3,3 +3,7 @@
 .DS_Store
 node_modules/
 shot/
+
+# transient desk-mat previews / render checks
+desk-mat/_preview*
+desk-mat/_svgcheck*
