@@ -174,7 +174,7 @@ function html(version) {
   const data = JSON.stringify({ mode: center ? 'center' : 'wide', sections: SECTIONS });
   return [
     '<!DOCTYPE html>', '<html lang="en"><head><meta charset="UTF-8" />',
-    '<title>Hermes Desktop — Shortcut Desk Mat (800×400mm) · ' + label + '</title>',
+    '<title>Hermes Desktop — Shortcut Desk Mat (800×400 mm · 31.5×15.75 in) · ' + label + '</title>',
     '<style>' + CSS + '</style></head>', '<body>',
     '<div class="mat" id="mat">',
     '  <header>',
@@ -188,7 +188,7 @@ function html(version) {
     '  ' + containers,
     '  <footer>',
     '    <span>Source: apps/desktop/src/lib/keybinds/actions.ts · combo.ts · i18n/en.ts · electron/quick-entry.ts / hud-snap-shortcut.ts. Rebindable defaults reflect a clean install; saved overrides win.</span>',
-    '    <span class="v">800 × 400 mm · ' + label + '</span>',
+    '    <span class="v">800 × 400 mm · 31.5 × 15.75 in · ' + label + '</span>',
     '  </footer>',
     '</div>',
     '<script>window.DESKMAT=' + data + ';</scr' + 'ipt>',

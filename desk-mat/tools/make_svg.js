@@ -175,7 +175,7 @@ function pageBuild() {
     const svg = '<?xml version="1.0" encoding="UTF-8"?>\n'
       + '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
       + 'width="800mm" height="400mm" viewBox="0 0 800 400">\n'
-      + '<title>Hermes Desktop — Shortcut Desk Mat (' + version + ')</title>\n'
+      + '<title>Hermes Desktop — Shortcut Desk Mat (800×400 mm · 31.5×15.75 in) — ' + version + '</title>\n'
       + body.replace(/__EMBLEM__/g, EMBLEM_URI) + '\n</svg>\n';
     const svgFile = path.join(DIR, 'hermes-deskmat-' + version + '.svg');
     fs.writeFileSync(svgFile, svg);

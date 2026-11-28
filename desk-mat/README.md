@@ -1,4 +1,4 @@
-# Hermes Desktop — Shortcut Desk Mats (800 × 400 mm)
+# Hermes Desktop — Shortcut Desk Mats (800 × 400 mm · 31.5 × 15.75 in)
 
 Large-format versions of the shortcut sheet: the same complete registry set on a
 real desk-mat size, around the "rebellion will not be televised" emblem. Two
@@ -23,7 +23,7 @@ _Click a thumbnail for the full-size 300-DPI PNG; the `.svg` next to each is the
 | `thumb-badge-center.jpg` / `thumb-badge-right.jpg` | README preview thumbnails (1600 × 800). |
 | `tools/` | Regeneration scripts (see below). |
 
-- **PNG** — true 800 × 400 mm at 300 DPI (9450 × 4725 px), DPI metadata stamped
+- **PNG** — true 800 × 400 mm (31.5 × 15.75 in) at 300 DPI (9450 × 4725 px), DPI metadata stamped
   so a print app reads it at final size. Give this to the printer.
 - **HTML** — the editable source. Open in a browser; `@page { size: 800mm 400mm }`
   means **Print → Save as PDF** gives an exact-size, text-selectable PDF. Keep
@@ -36,7 +36,7 @@ _Click a thumbnail for the full-size 300-DPI PNG; the `.svg` next to each is the
 ## Printing
 
 Both layouts are dark canvas / light text with a faint 10 mm grid. At 100% scale
-the PNG is exactly 800 × 400 mm; do not "fit to page".
+the PNG is exactly 800 × 400 mm (31.5 × 15.75 in); do not "fit to page".
 
 ## Regenerating
 

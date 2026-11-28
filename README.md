@@ -17,7 +17,7 @@ images of both.
 | `hermes-shortcuts.png` | PNG of the full sheet (2560×6808 @2x). |
 | `hermes-shortcuts-print.png` | PNG of the print sheet (2560×1800 @2x). |
 | `PROMPT.md` | The exact prompt to regenerate (or let others generate) these from source. Share it freely. |
-| `desk-mat/` | 800 × 400 mm desk-mat variants (emblem centred / right) as HTML + 300-DPI PNG + SVG. See [`desk-mat/`](desk-mat/). |
+| `desk-mat/` | 800 × 400 mm (31.5 × 15.75 in) desk-mat variants (emblem centred / right) as HTML + 300-DPI PNG + SVG. See [`desk-mat/`](desk-mat/). |
 
 ## Previews
 
@@ -27,7 +27,7 @@ images of both.
 |:--:|:--:|
 | <a href="hermes-shortcuts.png"><img src="hermes-shortcuts.png" width="380" alt="Full shortcut cheat sheet"></a> | <a href="hermes-shortcuts-print.png"><img src="hermes-shortcuts-print.png" width="420" alt="Print shortcut cheat sheet"></a> |
 
-**Desk mats (800 × 400 mm)** — around the badge emblem:
+**Desk mats (800 × 400 mm · 31.5 × 15.75 in)** — around the badge emblem:
 
 | Emblem centred | Emblem right |
 |:--:|:--:|
@@ -81,12 +81,12 @@ DOM): 0 JS errors, expected row/card counts, and no broken-word key chips
 ("Ctrl"/"Shift" always render whole, never "Ctr"/"Shif"). PNGs were captured
 with headless Chromium at 2× scale.
 
-## Desk mats (800 × 400 mm)
+## Desk mats (800 × 400 mm · 31.5 × 15.75 in)
 
 Two large-format layouts of the same registry set, around the badge emblem —
 one with the emblem centred (columns flow left and right), one with the emblem
 on the right edge (all columns to its left). Each ships as editable HTML, a
-true 800 × 400 mm 300-DPI PNG, and a scalable SVG. See [`desk-mat/`](desk-mat/)
+true 800 × 400 mm (31.5 × 15.75 in) 300-DPI PNG, and a scalable SVG. See [`desk-mat/`](desk-mat/)
 for details, printing notes, and regeneration.
 
 ## License
