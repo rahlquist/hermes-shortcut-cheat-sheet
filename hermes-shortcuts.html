@@ -97,16 +97,18 @@
     <ul>
       <li><b>Rebindable keys</b> can be changed (and unbound ones assigned) in the panel at <code>⌘/Ctrl + /</code> → click any shortcut to rebind. Your overrides persist; changing a future default never clobbers them.</li>
       <li><b>Fixed keys</b> (blue tag) are hard-wired and not rebindable — listed so the map is complete.</li>
+      <li><b>Browser-tab defaults</b> — when the app runs inside a real browser tab (the web build, not the native window), the browser claims several chords (<code>⌘/Ctrl + N/T/W</code>, <code>Ctrl+Tab</code>, <code>Ctrl+PgUp/PgDn</code> and their Shift forms) before the page sees them. For those actions the app ships a browser-safe alternate: <code>Alt + letter</code> on Windows/Linux and <code>⌃⌘ + key</code> on Mac. Affected rows carry an <i>“in a browser tab”</i> note. A Chromium app window (Install / “Open as window”) is back to the native chords.</li>
       <li><b>⌘/Ctrl + G</b> is dual-purpose: toggles the Git review pane normally, but steps through find matches while the find bar (⌘/Ctrl + F) is open. <code>Esc</code> closes the find bar and restores the Git binding.</li>
-      <li><b>Session slots</b> (⌃1…⌃9 / Ctrl+1…9) and <b>profile slots</b> (⌘/Ctrl+1…9, then ⌘/Ctrl+⌥1…9 for profiles 10–18) are positional — they follow tab/profile order, not a fixed session.</li>
-      <li><b>Voice</b> (<code>⌃B</code>) is Mac-only by default — on Mac that's literal Control+B, distinct from the ⌘B sidebar toggle; it ships unbound elsewhere to avoid stealing the sidebar chord.</li>
-      <li><b>Quick Entry</b> is a global OS hotkey (works from any app); enable it in Settings → Advanced → Quick Entry. Default <code>⌘/Ctrl + Shift + Space</code> (needs ≥1 modifier).</li>
+      <li><b>⌘/Ctrl + 1…9</b> is shared: it jumps to the Nth tab when the pointer (else focus, else the workspace) is over a tab strip, and otherwise switches to profile N — the tab action passes the key through when no tab strip is eligible.</li>
+      <li><b>Session slots</b> (⌃1…⌃9 / Ctrl+1…9) and <b>profile slots</b> (⌘/Ctrl+1…9, then ⌘/Ctrl+⌥1…9 for profiles 10–18) are positional — they follow tab/profile order, not a fixed session. The default profile also gets the mnemonic ⌘/Ctrl+D.</li>
+      <li><b>Voice conversation</b> is <code>⌃B</code> (literal Control+B) on Mac — distinct from the ⌘B sidebar toggle. On Windows/Linux <code>ctrl</code> folds to <code>mod</code>, so it ships <code>Ctrl + Alt + V</code> instead of stealing the sidebar chord.</li>
+      <li><b>Quick Entry</b> and <b>HUD-to-pointer</b> are global OS hotkeys (they work from any app). Quick Entry: default <code>⌘/Ctrl + Shift + Space</code> (enable in Settings → Advanced → Quick Entry). HUD-to-pointer: <code>⌘/Ctrl + Shift + G</code> while the HUD is open.</li>
     </ul>
   </div>
 </div>
 
 <footer>
-  Source: <code>apps/desktop/src/lib/keybinds/actions.ts</code> · <code>store/keybinds.ts</code> · <code>lib/keybinds/combo.ts</code> · <code>i18n/en.ts</code> · electron <code>quick-entry.ts</code> / <code>hud-snap-shortcut.ts</code>. Rebindable defaults reflect a clean install; your saved overrides win.
+  Source: <code>apps/desktop/src/lib/keybinds/actions.ts</code> · <code>lib/keybinds/combo.ts</code> · <code>i18n/en.ts</code> · electron <code>quick-entry.ts</code> / <code>hud-snap-shortcut.ts</code>. Rebindable defaults reflect a clean install; your saved overrides win.
 </footer>
 
 <script>
@@ -115,14 +117,18 @@
 // shift=Shift. Base tokens: `/`, `enter`, `escape`, `up`/`down`, `space`,
 // `pageup`/`pagedown`, `,` `.` `/` `\` `]` `[` `@` `?` `` ` ``, digits, F-keys.
 // mac / win overrides give explicit per-OS combos when they differ by platform.
+// `browser` is a plain-text note for the browser-tab default when it differs.
 
 const SECTIONS = [
   {
     title: "Composer", tag: "rebindable",
     rows: [
-      { label: "Focus composer", combos: ["/", "enter"] },
+      { label: "Focus composer", combos: ["/", "enter"], note: "⌘/Ctrl+L also focuses it from anywhere (fixed)" },
       { label: "Open model picker", combos: ["mod+shift+m"] },
-      { label: "Start / stop voice conversation", mac: ["ctrl+b"], win: [], note: "Mac-only (⌃B); unbound on Win/Linux" },
+      { label: "Start / stop voice conversation", mac: ["ctrl+b"], win: ["mod+alt+v"], note: "Mac ⌃B · Win/Linux Ctrl+Alt+V" },
+      { label: "Start / stop dictation", combos: [], unbound: true },
+      { label: "Reasoning level up", combos: [], unbound: true },
+      { label: "Reasoning level down", combos: [], unbound: true },
     ]
   },
   {
@@ -140,11 +146,11 @@ const SECTIONS = [
   {
     title: "Sessions", tag: "rebindable",
     rows: [
-      { label: "New session", combos: ["mod+n"] },
-      { label: "New session tab", combos: ["mod+t"] },
-      { label: "New window", combos: ["mod+shift+n"] },
-      { label: "Next session", combos: ["ctrl+tab", "ctrl+pagedown"], note: "Literal Ctrl+Tab (⌃ on Mac)" },
-      { label: "Previous session", combos: ["ctrl+shift+tab", "ctrl+pageup"] },
+      { label: "New session", combos: ["mod+n"], note: "In a browser tab: ⌃⌘N (mac) · Alt+N (Win/Linux)" },
+      { label: "New session tab", combos: ["mod+t"], note: "In a browser tab: ⌃⌘T (mac) · Alt+T (Win/Linux)" },
+      { label: "New window", combos: ["mod+shift+n"], note: "In a browser tab: ⌃⌘⇧N (mac) · Alt+Shift+N (Win/Linux)" },
+      { label: "Next session", combos: ["ctrl+tab", "ctrl+pagedown"], note: "Literal Ctrl+Tab (⌃ on Mac). In a browser tab: ⌃⌘] (mac) · Alt+] (Win/Linux)" },
+      { label: "Previous session", combos: ["ctrl+shift+tab", "ctrl+pageup"], note: "In a browser tab: ⌃⌘[ (mac) · Alt+[ (Win/Linux)" },
       { label: "Switch to recent session 1–9", combos: ["ctrl+1"], note: "⌃1…⌃9 / Ctrl+1…9 (positional)" },
       { label: "Search sessions", combos: ["mod+shift+f"] },
       { label: "Pin / unpin current session", combos: [], unbound: true },
@@ -168,17 +174,27 @@ const SECTIONS = [
     ]
   },
   {
+    title: "View — Tab slots", tag: "rebindable",
+    rows: [
+      { label: "Switch to tab 1–9", combos: ["mod+1"], note: "⌘1…⌘9 / Ctrl+1…9 — jumps to the Nth tab when a tab strip is under the pointer (else focus, else workspace); passes through to profile switch otherwise" },
+    ]
+  },
+  {
     title: "View — Sidebars, Panes & Find", tag: "rebindable",
     rows: [
       { label: "Toggle sessions sidebar", combos: ["mod+b"] },
+      { label: "Cycle session grouping", combos: [], unbound: true },
       { label: "Toggle file browser (right)", combos: ["mod+j"] },
       { label: "Toggle status bar", combos: ["mod+shift+s"] },
+      { label: "Toggle tabs", combos: ["mod+alt+t"], note: "⌥⌘T / Ctrl+Alt+T" },
+      { label: "Toggle profile rail", combos: [], unbound: true },
+      { label: "Toggle Simple mode", combos: [], unbound: true },
       { label: "Toggle review pane (git)", combos: ["mod+g"], note: "Doubles as find-next while find bar open" },
       { label: "Show file browser", combos: [], unbound: true },
-      { label: "Open browser", combos: ["mod+shift+l"] },
+      { label: "Toggle browser", combos: ["mod+shift+l"] },
       { label: "Swap sidebar sides", combos: ["mod+\\"] },
-      { label: "Close tab", combos: ["mod+w"] },
-      { label: "Reopen closed tab", combos: ["mod+shift+t"] },
+      { label: "Close tab", combos: ["mod+w"], note: "In a browser tab: ⌃⌘W (mac) · Alt+W (Win/Linux)" },
+      { label: "Reopen closed tab", combos: ["mod+shift+t"], note: "In a browser tab: ⌃⌘⇧T (mac) · Alt+Shift+T (Win/Linux)" },
       { label: "Find in page", combos: ["mod+f"] },
       { label: "Find next match", combos: [], note: "Active via ⌘/Ctrl+G while find bar open" },
       { label: "Find previous match", combos: [], note: "Active via ⌘/Ctrl+⇧G while find bar open" },
@@ -189,12 +205,12 @@ const SECTIONS = [
   {
     title: "View — Terminal & HUD", tag: "rebindable",
     rows: [
+      { label: "Toggle HUD mode", combos: ["mod+shift+h"] },
       { label: "Toggle terminal", combos: ["ctrl+`"], note: "Literal Ctrl+` (⌃ on Mac)" },
       { label: "New terminal", combos: ["ctrl+shift+`"] },
       { label: "Next terminal", combos: ["ctrl+shift+down"] },
       { label: "Previous terminal", combos: ["ctrl+shift+up"] },
-      { label: "Close terminal", combos: ["ctrl+shift+w"] },
-      { label: "Toggle HUD mode", combos: ["mod+shift+h"] },
+      { label: "Close terminal", combos: ["ctrl+shift+w"], note: "In a browser tab: Alt+Shift+W (Win/Linux)" },
     ]
   },
   {
@@ -215,7 +231,8 @@ const SECTIONS = [
   {
     title: "Terminal & HUD — Fixed keys", tag: "fixed",
     rows: [
-      { label: "Send terminal selection to composer", combos: ["mod+l"] },
+      { label: "Focus composer (from anywhere)", combos: ["mod+l"] },
+      { label: "Send selection to composer", combos: ["mod+l"], note: "Selected terminal text / preview lines → composer" },
       { label: "Copy terminal selection", mac: ["mod+c"], win: ["mod+shift+c"] },
       { label: "Paste into terminal", mac: ["mod+v"], win: ["mod+shift+v"] },
       { label: "Move HUD to pointer (global, HUD open)", combos: ["mod+shift+g"] },
@@ -248,6 +265,8 @@ function baseLabel(b) {
 function renderCombo(combo) {
   const parts = combo.split("+");
   const base = parts.pop() || "";
+  // macOS writes Control before Command (⌃⌘N), matching the app's comboTokens.
+  if (parts[0] === "mod" && parts[1] === "ctrl") parts.splice(0, 2, "ctrl", "mod");
   const mods = parts.map(fmtMod);
   const mac = mods.map(m => m.mac).join("") + baseLabel(base);
   const win = mods.map(m => m.win).join("+") + (mods.length ? "+" : "") + baseLabel(base);
@@ -293,7 +312,6 @@ function rowHTML(row) {
 }
 const sheet = document.getElementById("sheet");
 sheet.innerHTML = SECTIONS.map(s => {
-  const cnt = s.rows.length + (s.title.includes("profile 1") ? 0 : 0);
   const tagCls = s.tag === "fixed" ? "ro" : "rb";
   return `<section class="card"><h2>${s.title}<span class="cnt"><span class="tag ${tagCls}">${s.tag}</span> · ${s.rows.length}</span></h2>` +
     s.rows.map(rowHTML).join("") + `</section>`;

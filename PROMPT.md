@@ -24,17 +24,49 @@ The desktop source lives under the Hermes checkout, typically
   * `alt` = ⌥ / Alt; `shift` = ⇧ / Shift.
   * `IS_MAC` drives display: `⌘`/`⌃`/`⌥`/`⇧` on Mac, `Ctrl`/`Ctrl`/`Alt`/`Shift` elsewhere.
 - `i18n/en.ts` — human labels for each action id (`keybinds.actions.*`).
-- `electron/quick-entry.ts` and `electron/hud-snap-shortcut.ts` — the two GLOBAL
-  OS hotkeys (work from any app): Quick Entry (default ⌘/Ctrl+⇧Space, user-set in
-  Settings→Advanced→Quick Entry) and HUD-to-pointer (⌘/Ctrl+⇧G while HUD open).
+- `apps/desktop/electron/quick-entry.ts` and `hud-snap-shortcut.ts` — the two
+  GLOBAL OS hotkeys (work from any app): Quick Entry (`DEFAULT_QUICK_ENTRY_SHORTCUT
+  = 'CommandOrControl+Shift+Space'`, user-set in Settings→Advanced→Quick Entry)
+  and HUD-to-pointer (`DEFAULT_HUD_SNAP_SHORTCUT = 'CommandOrControl+Shift+G'`
+  while HUD open). NOTE: the desktop `electron/` folder is a sibling of `src/`,
+  not under it.
+
+### 2b. Browser-tab defaults (`hostAction` / `BrowserChords`)
+Some actions resolve their default per *window kind*, not just per platform.
+When the app runs in a real **browser tab** (the web build), the browser claims
+several chords before the page sees the keydown (`⌘/Ctrl+N/T/W`, their Shift
+forms, `Ctrl+Tab`, `Ctrl+PgUp/PgDn`). For those actions `hostAction(id, cat,
+native, browser)` swaps in a browser-safe chord: `Alt + letter` on Windows/Linux
+and `⌃⌘ + key` on Mac. A **Chromium app window** (Install / "Open as window",
+`--app=`) reserves none of them and keeps the native chords. Affected actions and
+their browser chords:
+- `session.new` native `mod+n` → mac `mod+ctrl+n`, other `alt+n`
+- `session.newTab` native `mod+t` → mac `mod+ctrl+t`, other `alt+t`
+- `session.newWindow` native `mod+shift+n` → mac `mod+ctrl+shift+n`, other `alt+shift+n`
+- `session.next` native `ctrl+tab`,`ctrl+pagedown` → mac `mod+ctrl+]`, other `alt+]`
+- `session.prev` native `ctrl+shift+tab`,`ctrl+pageup` → mac `mod+ctrl+[`, other `alt+[`
+- `view.closeTab` native `mod+w` → mac `mod+ctrl+w`, other `alt+w`
+- `view.reopenTab` native `mod+shift+t` → mac `mod+ctrl+shift+t`, other `alt+shift+t`
+- `view.closeTerminal` native `ctrl+shift+w` → other `alt+shift+w` (mac unchanged)
+MacOS writes Control BEFORE Command in a display (⌃⌘N) — match `combo.ts`'s
+`comboTokens`, which swaps `mod,ctrl` → `ctrl,mod` on mac.
 
 ## 3. Capture these facts for the sheet
-- Rebindable groups: Composer, Profiles, Sessions, Navigation, View (sidebars/
-  panes/find, terminal/HUD). Fixed groups: Composer fixed, Terminal/HUD fixed.
+- Rebindable groups: Composer, Profiles, Sessions, Navigation, View (tab slots,
+  sidebars/panes/find, terminal/HUD). Fixed groups: Composer fixed, Terminal/HUD
+  fixed.
 - Dual-purpose key: ⌘/Ctrl+G toggles the Git review pane normally, but steps
   find matches while the find bar (⌘/Ctrl+F) is open; Esc restores it.
-- Voice (⌃B) is Mac-only by default (literal Control+B, distinct from ⌘B
-  sidebar); unbound on Windows/Linux.
+- Voice (`composer.voice`): `⌃B` (literal Control+B) on macOS, distinct from the
+  ⌘B sidebar toggle; `Ctrl+Alt+V` (`mod+alt+v`) on Windows/Linux (NOT unbound).
+- Tab slots (`view.tabSlot.1`…`9`): `⌘1…⌘9` / `Ctrl+1…9`, `passthrough` — they
+  jump to the Nth tab under the pointer and pass through to the profile switcher
+  when no tab strip is eligible. Shipped unbound-ish composer actions:
+  `composer.dictate`, `composer.reasoningUp`, `composer.reasoningDown`. Other
+  unbound view actions: `view.cycleSidebarGrouping`, `view.toggleProfileRail`,
+  `view.toggleSimpleMode`, `view.showFiles`. New bound: `view.toggleTabStrip`
+  (`mod+alt+t`), `composer.modelPicker` (`mod+shift+m`), `workspace.openFolder`
+  (`mod+o`), `workspace.newWorktree` (`mod+shift+b`).
 - Slots are positional (follow tab/profile order), not fixed sessions.
 
 ## 4. Build TWO self-contained HTML files (inline CSS + inline JS, no deps)

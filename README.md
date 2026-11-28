@@ -14,8 +14,8 @@ images of both.
 |---|---|
 | `hermes-shortcuts.html` | Full dark-themed sheet, per-OS columns (Mac / Windows-Linux). Open in any browser. |
 | `hermes-shortcuts-print.html` | Light, single-page, 3-column print layout. Print to PDF or hang on a wall. |
-| `hermes-shortcuts.png` | PNG of the full sheet (2560×5414 @2x). |
-| `hermes-shortcuts-print.png` | PNG of the print sheet (2560×2000 @2x). |
+| `hermes-shortcuts.png` | PNG of the full sheet (2560×6808 @2x). |
+| `hermes-shortcuts-print.png` | PNG of the print sheet (2560×1800 @2x). |
 | `PROMPT.md` | The exact prompt to regenerate (or let others generate) these from source. Share it freely. |
 
 ## Why source, not docs
@@ -28,7 +28,7 @@ document only ~12 shortcuts. The real list lives in the desktop source:
 - `apps/desktop/src/lib/keybinds/combo.ts` — the `mod`/`ctrl`/`alt`/`shift`
   token rules and macOS-vs-other platform display.
 - `apps/desktop/src/i18n/en.ts` — human-readable action labels.
-- `apps/desktop/src/electron/quick-entry.ts` and `hud-snap-shortcut.ts` — the
+- `apps/desktop/electron/quick-entry.ts` and `hud-snap-shortcut.ts` — the
   two global OS hotkeys (Quick Entry, HUD-to-pointer).
 
 ## Key facts captured
@@ -38,8 +38,17 @@ document only ~12 shortcuts. The real list lives in the desktop source:
   OS-reserved, so terminal/session-cycle use `ctrl`).
 - **⌘/Ctrl+G** is dual-purpose: toggles the Git review pane normally, but steps
   find matches while the find bar (⌘/Ctrl+F) is open; `Esc` restores it.
-- **Voice** (⌃B) is Mac-only by default; unbound on Windows-Linux.
-- Profile slots ⌘1…⌘9 then ⌘⌥1…⌘⌥9 (18); session slots ⌃1…⌃9. Positional.
+- **Browser-tab defaults**: in a real browser tab the browser claims
+  `⌘/Ctrl+N/T/W`, `Ctrl+Tab` and `Ctrl+PgUp/PgDn` before the page sees them, so
+  those actions ship a browser-safe alternate — `Alt+letter` on Windows/Linux,
+  `⌃⌘+key` on Mac. A Chromium app window uses the native chords.
+- **Voice** conversation is `⌃B` (literal Control+B) on Mac — distinct from the
+  ⌘B sidebar toggle. On Windows/Linux `ctrl` folds to `mod`, so it ships
+  `Ctrl+Alt+V` instead of stealing the sidebar chord.
+- **Tab slots** ⌘/Ctrl+1…9 jump to the Nth tab when a tab strip is under the
+  pointer (else focus, else the workspace) and pass through to profile N
+  otherwise. Profile slots ⌘1…⌘9 then ⌘⌥1…⌘⌥9 (18); session slots ⌃1…⌃9.
+  Positional.
 - Many `nav.*` actions ship **unbound** (assignable in the panel at ⌘/Ctrl+/).
 
 ## Regenerate / generate your own

@@ -31,6 +31,7 @@
   .sub { color: var(--muted); font-size: 9px; margin-top: 1px; }
   .legend { margin-top: 4px; font-size: 8.5px; color: var(--muted); }
   .legend kbd { margin: 0 1px; }
+  .legend .ln { display: block; margin-top: 2px; }
 
   .sheet { column-count: 3; column-gap: 13px; }
   .card { break-inside: avoid; margin-bottom: 9px; border: 1px solid var(--line); border-radius: 5px; padding: 5px 7px 6px; background: #fff; }
@@ -71,13 +72,14 @@
   <div class="sub">Complete rebindable + fixed keys · compiled from the desktop source registry</div>
   <div class="legend">
     <kbd>⌘</kbd> Cmd = macOS · <kbd>Ctrl</kbd> = Windows/Linux · <kbd>⌃</kbd> = literal Control (⌘ is Cmd on Mac). Chords shown as <b>Mac / Win-Linux</b>.
+    <span class="ln"><b>Browser tab:</b> when the app runs in a real browser tab, the browser claims <b>⌘/Ctrl+N/T/W</b>, <b>Ctrl+Tab</b> and <b>Ctrl+PgUp/PgDn</b> first — those rows ship a browser-safe alternate: <b>Alt+letter</b> on Win/Linux, <b>⌃⌘+key</b> on Mac. A Chromium app window uses the native chords.</span>
   </div>
 </header>
 
 <main class="sheet" id="sheet"></main>
 
 <footer>
-  Source: apps/desktop/src/lib/keybinds/actions.ts · store/keybinds.ts · lib/keybinds/combo.ts · i18n/en.ts · electron/quick-entry.ts · hud-snap-shortcut.ts. ⌘G toggles Git review normally, steps find matches while find bar (⌘F) is open. Rebindable defaults reflect a clean install; your saved overrides win.
+  Source: apps/desktop/src/lib/keybinds/actions.ts · lib/keybinds/combo.ts · i18n/en.ts · electron/quick-entry.ts · hud-snap-shortcut.ts. ⌘G toggles Git review normally, steps find matches while find bar (⌘F) is open. ⌘/Ctrl+1…9 = Nth tab when a tab strip is under the pointer, else profile N. Voice = ⌃B (Mac) / Ctrl+Alt+V (Win-Linux). Defaults reflect a clean install; your saved overrides win.
 </footer>
 
 <script>
@@ -86,7 +88,10 @@ const SECTIONS = [
   { title: "Composer", tag: "rebindable", rows: [
     { label: "Focus composer", combos: ["/", "enter"] },
     { label: "Open model picker", combos: ["mod+shift+m"] },
-    { label: "Start / stop voice", mac: ["ctrl+b"], win: [], note: "Mac only (⌃B); unbound Win/Linux" },
+    { label: "Start / stop voice", mac: ["ctrl+b"], win: ["mod+alt+v"], note: "Mac ⌃B · Win/Linux Ctrl+Alt+V" },
+    { label: "Start / stop dictation", combos: [], unbound: true },
+    { label: "Reasoning level up", combos: [], unbound: true },
+    { label: "Reasoning level down", combos: [], unbound: true },
   ]},
   { title: "Profiles", tag: "rebindable", rows: [
     { label: "Default profile", combos: ["mod+d"] },
@@ -97,10 +102,10 @@ const SECTIONS = [
     { label: "Create profile", combos: [], unbound: true },
   ]},
   { title: "Sessions", tag: "rebindable", rows: [
-    { label: "New session", combos: ["mod+n"] },
-    { label: "New session tab", combos: ["mod+t"] },
-    { label: "New window", combos: ["mod+shift+n"] },
-    { label: "Next / Prev session", combos: ["ctrl+tab", "ctrl+pagedown"], note: "⌃Tab / ⌃⇧Tab (+ ⌃PgDn/⌃PgUp)" },
+    { label: "New session", combos: ["mod+n"], note: "Browser: Alt+N / ⌃⌘N" },
+    { label: "New session tab", combos: ["mod+t"], note: "Browser: Alt+T / ⌃⌘T" },
+    { label: "New window", combos: ["mod+shift+n"], note: "Browser: Alt+⇧N / ⌃⌘⇧N" },
+    { label: "Next / Prev session", combos: ["ctrl+tab", "ctrl+pagedown"], note: "⌃Tab / ⌃⇧Tab (+ ⌃PgDn/⌃PgUp). Browser: Alt+]·Alt+[ / ⌃⌘]·⌃⌘[" },
     { label: "Recent session 1–9", combos: ["ctrl+1"], note: "⌃1…⌃9 / Ctrl+1…9" },
     { label: "Search sessions", combos: ["mod+shift+f"] },
     { label: "Pin / unpin", combos: [], unbound: true },
@@ -115,16 +120,23 @@ const SECTIONS = [
     { label: "Profiles / Skills / Messaging", combos: [], unbound: true },
     { label: "Artifacts / Cron / Agents", combos: [], unbound: true },
   ]},
+  { title: "View — Tab slots", tag: "rebindable", rows: [
+    { label: "Switch to tab 1–9", combos: ["mod+1"], note: "⌘1…⌘9 / Ctrl+1…9 · Nth tab under pointer, else profile N" },
+  ]},
   { title: "View — Sidebars · Panes · Find", tag: "rebindable", rows: [
     { label: "Toggle sessions sidebar", combos: ["mod+b"] },
+    { label: "Cycle session grouping", combos: [], unbound: true },
     { label: "Toggle file browser", combos: ["mod+j"] },
     { label: "Toggle status bar", combos: ["mod+shift+s"] },
+    { label: "Toggle tabs", combos: ["mod+alt+t"], note: "⌥⌘T / Ctrl+Alt+T" },
+    { label: "Toggle profile rail", combos: [], unbound: true },
+    { label: "Toggle Simple mode", combos: [], unbound: true },
     { label: "Toggle review pane (git)", combos: ["mod+g"], note: "Doubles as find-next while find open" },
     { label: "Show file browser", combos: [], unbound: true },
     { label: "Open browser", combos: ["mod+shift+l"] },
     { label: "Swap sidebar sides", combos: ["mod+\\"] },
-    { label: "Close tab", combos: ["mod+w"] },
-    { label: "Reopen closed tab", combos: ["mod+shift+t"] },
+    { label: "Close tab", combos: ["mod+w"], note: "Browser: Alt+W / ⌃⌘W" },
+    { label: "Reopen closed tab", combos: ["mod+shift+t"], note: "Browser: Alt+⇧T / ⌃⌘⇧T" },
     { label: "Find in page", combos: ["mod+f"] },
     { label: "Find next / prev", combos: [], note: "⌘G / ⌘⇧G while find bar open" },
     { label: "Toggle light / dark", combos: ["shift+x"] },
@@ -134,7 +146,7 @@ const SECTIONS = [
     { label: "Toggle terminal", combos: ["ctrl+`"], note: "⌃` / Ctrl+`" },
     { label: "New terminal", combos: ["ctrl+shift+`"] },
     { label: "Next / Prev terminal", combos: ["ctrl+shift+down"], note: "⌃⇧↓ / ⌃⇧↑" },
-    { label: "Close terminal", combos: ["ctrl+shift+w"] },
+    { label: "Close terminal", combos: ["ctrl+shift+w"], note: "Browser: Alt+⇧W (Win/Linux)" },
     { label: "Toggle HUD mode", combos: ["mod+shift+h"] },
   ]},
   { title: "Composer — Fixed", tag: "fixed", rows: [
@@ -150,6 +162,7 @@ const SECTIONS = [
     { label: "Cancel run / close popover", combos: ["escape"] },
   ]},
   { title: "Terminal · HUD — Fixed", tag: "fixed", rows: [
+    { label: "Focus composer (from anywhere)", combos: ["mod+l"] },
     { label: "Send selection to composer", combos: ["mod+l"] },
     { label: "Copy selection", mac: ["mod+c"], win: ["mod+shift+c"] },
     { label: "Paste", mac: ["mod+v"], win: ["mod+shift+v"] },
@@ -162,7 +175,7 @@ const SECTIONS = [
 const TOKEN = { enter:"↵", escape:"Esc", backspace:"⌫", tab:"⇥", pageup:"PgUp", pagedown:"PgDn", space:"Space", up:"↑", down:"↓", left:"←", right:"→" };
 function fmtMod(m){ if(m==="mod")return{mac:"⌘",win:"Ctrl"}; if(m==="ctrl")return{mac:"⌃",win:"Ctrl"}; if(m==="alt")return{mac:"⌥",win:"Alt"}; if(m==="shift")return{mac:"⇧",win:"Shift"}; return{mac:m,win:m}; }
 function baseLabel(b){ if(TOKEN[b])return TOKEN[b]; if(b==="bracketright")return "]"; if(b==="bracketleft")return "["; if(/^f\d{1,2}$/.test(b))return b.toUpperCase(); return b.length===1?b.toUpperCase():b; }
-function renderCombo(combo){ const p=combo.split("+"); const base=p.pop()||""; const mods=p.map(fmtMod); return { mac: mods.map(m=>m.mac).join("")+baseLabel(base), win: mods.map(m=>m.win).join("+")+(mods.length?"+":"")+baseLabel(base) }; }
+function renderCombo(combo){ const p=combo.split("+"); const base=p.pop()||""; if(p[0]==="mod"&&p[1]==="ctrl")p.splice(0,2,"ctrl","mod"); const mods=p.map(fmtMod); return { mac: mods.map(m=>m.mac).join("")+baseLabel(base), win: mods.map(m=>m.win).join("+")+(mods.length?"+":"")+baseLabel(base) }; }
 function kbdGroup(str){
   const re = /[⌘⌃⌥⇧↵↑↓←→]|Ctrl|Shift|Alt|Esc|PgUp|PgDn|Space|[A-Za-z0-9]|[^⌘⌃⌥⇧↵↑↓←→A-Za-z0-9]/g;
   const chips = str.match(re) || [str];
