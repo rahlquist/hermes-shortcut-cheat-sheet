@@ -4,6 +4,14 @@ Large-format versions of the shortcut sheet: the same complete registry set on a
 real desk-mat size, around the "rebellion will not be televised" emblem. Two
 layouts, each as editable HTML, a print PNG, and a scalable SVG.
 
+## Previews
+
+| Emblem centred | Emblem right |
+|:--:|:--:|
+| <a href="hermes-deskmat-badge-center.png"><img src="thumb-badge-center.jpg" width="480" alt="Desk mat — emblem centred"></a> | <a href="hermes-deskmat-badge-right.png"><img src="thumb-badge-right.jpg" width="480" alt="Desk mat — emblem on the right"></a> |
+
+_Click a thumbnail for the full-size 300-DPI PNG; the `.svg` next to each is the scalable version._
+
 ## Files
 
 | File | What it is |
@@ -12,6 +20,7 @@ layouts, each as editable HTML, a print PNG, and a scalable SVG.
 | `hermes-deskmat-badge-right.html` / `.png` / `.svg` | Emblem on the right edge; all columns to its left. |
 | `badge-emblem.png` | The emblem cut from the artwork onto transparency (referenced by the HTML). |
 | `deskmat-render.js` | Renderer the HTML loads; the HTML itself carries the data. |
+| `thumb-badge-center.jpg` / `thumb-badge-right.jpg` | README preview thumbnails (1600 × 800). |
 | `tools/` | Regeneration scripts (see below). |
 
 - **PNG** — true 800 × 400 mm at 300 DPI (9450 × 4725 px), DPI metadata stamped

@@ -19,6 +19,22 @@ images of both.
 | `PROMPT.md` | The exact prompt to regenerate (or let others generate) these from source. Share it freely. |
 | `desk-mat/` | 800 × 400 mm desk-mat variants (emblem centred / right) as HTML + 300-DPI PNG + SVG. See [`desk-mat/`](desk-mat/). |
 
+## Previews
+
+**Shortcut cheat sheet** — the full dark sheet and the paper print sheet:
+
+| Full sheet | Print sheet (paper) |
+|:--:|:--:|
+| <a href="hermes-shortcuts.png"><img src="hermes-shortcuts.png" width="380" alt="Full shortcut cheat sheet"></a> | <a href="hermes-shortcuts-print.png"><img src="hermes-shortcuts-print.png" width="420" alt="Print shortcut cheat sheet"></a> |
+
+**Desk mats (800 × 400 mm)** — around the badge emblem:
+
+| Emblem centred | Emblem right |
+|:--:|:--:|
+| <a href="desk-mat/hermes-deskmat-badge-center.png"><img src="desk-mat/thumb-badge-center.jpg" width="480" alt="Desk mat — emblem centred"></a> | <a href="desk-mat/hermes-deskmat-badge-right.png"><img src="desk-mat/thumb-badge-right.jpg" width="480" alt="Desk mat — emblem on the right"></a> |
+
+_Click any image to open the full-size file._
+
 ## Why source, not docs
 
 The published docs (`hermes-agent.nousresearch.com/docs/user-guide/desktop`)
