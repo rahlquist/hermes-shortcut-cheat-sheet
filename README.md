@@ -17,6 +17,7 @@ images of both.
 | `hermes-shortcuts.png` | PNG of the full sheet (2560×6808 @2x). |
 | `hermes-shortcuts-print.png` | PNG of the print sheet (2560×1800 @2x). |
 | `PROMPT.md` | The exact prompt to regenerate (or let others generate) these from source. Share it freely. |
+| `desk-mat/` | 800 × 400 mm desk-mat variants (emblem centred / right) as HTML + 300-DPI PNG + SVG. See [`desk-mat/`](desk-mat/). |
 
 ## Why source, not docs
 
@@ -63,6 +64,14 @@ Both HTMLs were executed headlessly (render logic run under Node with a stubbed
 DOM): 0 JS errors, expected row/card counts, and no broken-word key chips
 ("Ctrl"/"Shift" always render whole, never "Ctr"/"Shif"). PNGs were captured
 with headless Chromium at 2× scale.
+
+## Desk mats (800 × 400 mm)
+
+Two large-format layouts of the same registry set, around the badge emblem —
+one with the emblem centred (columns flow left and right), one with the emblem
+on the right edge (all columns to its left). Each ships as editable HTML, a
+true 800 × 400 mm 300-DPI PNG, and a scalable SVG. See [`desk-mat/`](desk-mat/)
+for details, printing notes, and regeneration.
 
 ## License
 
